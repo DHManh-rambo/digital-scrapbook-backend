@@ -58,3 +58,23 @@ src/
 ├── app.module.ts
 └── main.ts
 ```
+## 5. Sơ đồ ERD
+
+### 5.1. Sơ đồ ERD chi tiết (MySQL, 17 bảng)
+
+<img width="1668" height="1255" alt="ERD_digital_scrapbook" src="https://github.com/user-attachments/assets/7b132e4e-abaf-47a3-bdbb-b2a616cec2c0" />
+
+Bảng `page_elements` lưu vị trí (`x`, `y`), góc xoay (`rotation`) và lớp (`z_index`) của từng phần tử.
+
+### sơ đồ ERD tối giản tài khoản và cộng tác
+<img width="1412" height="458" alt="bohoa-ERD_digital_scrapbook_Tài khoản và cộng tác drawio" src="https://github.com/user-attachments/assets/45bdff1e-faf5-489a-b274-aa543e72b03c" />
+
+`otp_codes` không có khóa ngoại vì lúc đăng ký chưa có tài khoản.
+
+
+### sơ đồ ERD tối giản Nội dung và thiết kế trang
+<img width="1112" height="512" alt="bohoa-ERD_DS_Nội dung và thiết kế trang drawio" src="https://github.com/user-attachments/assets/9fc2dafe-71d0-4961-869f-b5e6cb00e5de" />
+
+Các quan hệ người tạo, người tải ảnh và người khóa trang với `users` được lược bỏ cho dễ đọc.
+
+
