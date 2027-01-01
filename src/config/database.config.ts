@@ -1,6 +1,6 @@
-import { registerAs } from '@nestjs/config';
+import type { TypeOrmModuleOptions } from '@nestjs/typeorm';
 
-export default registerAs('database', () => ({
+export const getDatabaseConfig = (): TypeOrmModuleOptions => ({
     type: 'mysql' as const,
     host: process.env.DB_HOST || 'localhost',
     port: parseInt(process.env.DB_PORT ?? '3306', 10),
@@ -8,8 +8,10 @@ export default registerAs('database', () => ({
     password: process.env.DB_PASSWORD || 'scrapbook',
     database: process.env.DB_NAME || 'digital_scrapbook',
     charset: 'utf8mb4_unicode_ci',
-    timezone: '+07:00',
+    // Read and write time as UTC
+    timezone: 'Z',
     autoLoadEntities: true,
-    synchronize: process.env.NODE_ENV !== 'production',
-    logging: ['error', 'warn'] as const,
-}));
+    // Only migrations can change tables
+    synchronize: false,
+    logging: ['error', 'warn'],
+});
